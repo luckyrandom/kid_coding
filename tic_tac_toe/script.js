@@ -18,6 +18,8 @@ const gameStatus = document.querySelector('.game-status');
 
 let currentPlayer = 'X';
 let gameActive = true;
+// The current state of the game board, represented as an array of 9 cells.
+// Each cell can be 'X', 'O', or an empty string ''.
 let gameState = ['', '', '', '', '', '', '', '', ''];
 let isBotEnabled = false;
 let bot = null;
@@ -54,15 +56,7 @@ class RandomBot extends Bot {
      * @returns {number} The index of the cell to play.
      */
     getMove(gameState) {
-        const availableCells = [];
-        gameState.forEach((cell, index) => {
-            if (cell === '') {
-                availableCells.push(index);
-            }
-        });
-
-        const randomIndex = Math.floor(Math.random() * availableCells.length);
-        return availableCells[randomIndex];
+        alert("To be implemented");
     }
 }
 
@@ -73,52 +67,14 @@ class RandomBot extends Bot {
  * @returns {boolean} True if the player has won, false otherwise.
  */
 function isWinning(board, player) {
-    const size = 3;
+    // To be implemented.
+    // ...
 
     // Check rows
-    for (let i = 0; i < size; i++) {
-        let rowWin = true;
-        for (let j = 0; j < size; j++) {
-            if (board[i * size + j] !== player) {
-                rowWin = false;
-                break;
-            }
-        }
-        if (rowWin) {
-            return true;
-        }
-    }
 
     // Check columns
-    for (let i = 0; i < size; i++) {
-        let colWin = true;
-        for (let j = 0; j < size; j++) {
-            if (board[i + j * size] !== player) {
-                colWin = false;
-                break;
-            }
-        }
-        if (colWin) {
-            return true;
-        }
-    }
 
     // Check diagonals
-    let diag1Win = true;
-    let diag2Win = true;
-    for (let i = 0; i < size; i++) {
-        if (board[i * (size + 1)] !== player) {
-            diag1Win = false;
-        }
-        if (board[(i + 1) * (size - 1)] !== player) {
-            diag2Win = false;
-        }
-    }
-    if (diag1Win || diag2Win) {
-        return true;
-    }
-
-    return false;
 }
 
 /**
@@ -127,13 +83,19 @@ function isWinning(board, player) {
  * @param {number} index The index of the cell to move to.
  */
 function makeMove(player, index) {
-    if (gameState[index] !== '' || !gameActive) {
-        return;
-    }
+    // To be implemented.
 
+    // If the cell is already occupied or the game is over, return.
+
+    // Update gameState
     gameState[index] = player;
-    document.querySelector(`[data-index='${index}']`).textContent = player;
 
+    // Update the game board UI.
+    // Hint: You can use querySelector to find the cell by its data-index attribute.
+    // Example: document.querySelector(`[data-index='${index}']`)
+    
+
+    // Check winning and switch players if the game is still active.
     if (!checkWinning()) {
         currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
         updatePlayerHighlight();
